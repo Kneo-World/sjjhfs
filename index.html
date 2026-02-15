@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Забери Брейнроты от Цунами · Brainrot Tsunami</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #0b0c10;
+            color: #f0f0f0;
+            line-height: 1.5;
+            background-image: radial-gradient(circle at 10% 20%, rgba(128, 0, 255, 0.05) 0%, transparent 30%),
+                              radial-gradient(circle at 90% 70%, rgba(255, 215, 0, 0.05) 0%, transparent 40%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .landing {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* геймерский стиль Roblox — квадратные блоки с мягкими углами, неоновые обводки */
+        .card {
+            background: #14151c;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(157, 78, 221, 0.2) inset;
+            padding: 1.8rem 2rem;
+            backdrop-filter: blur(2px);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 35px -8px black, 0 0 0 2px rgba(187, 134, 252, 0.5) inset;
+        }
+
+        h1, h2 {
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #fff8e7, #d4bfff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 12px #9d4edd, 0 0 30px #7b2cbf;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #f0e9ff;
+            border-left: 6px solid #ffd700;
+            padding-left: 1.3rem;
+            margin-bottom: 2.5rem;
+            text-shadow: 0 0 8px #b45cff;
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            color: #b9b9d6;
+            margin-bottom: 2.5rem;
+            background: rgba(25, 20, 35, 0.7);
+            padding: 0.8rem 1.8rem;
+            border-radius: 60px;
+            display: inline-block;
+            border: 1px solid #3a2e4a;
+            box-shadow: 0 0 15px #5a2e8a;
+        }
+
+        /* сетка редкостей */
+        .rarity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 1.4rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .rarity-item {
+            background: #1c1b24;
+            border-radius: 28px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            border: 1px solid #2c2938;
+            transition: 0.15s;
+            box-shadow: 0 8px 0 #0b0a0e;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .rarity-item:hover {
+            border-color: #b87cff;
+            box-shadow: 0 8px 0 #2a1b3d, 0 0 20px #ab47e6;
+        }
+
+        .rarity-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .rarity-income {
+            font-size: 1.1rem;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 0.3rem 0.5rem;
+            border-radius: 40px;
+            border: 1px solid currentColor;
+            width: fit-content;
+            margin: 0 auto;
+        }
+
+        /* индивидуальная неоновая окраска */
+        .common {
+            color: #c0c0c0;
+            text-shadow: 0 0 6px #7c7c7c;
+        }
+        .rare {
+            color: #4d9eff;
+            text-shadow: 0 0 8px #004cff;
+        }
+        .legendary {
+            color: #ffb347;
+            text-shadow: 0 0 8px #ff7700;
+        }
+        .cosmic {
+            color: #c77dff;
+            text-shadow: 0 0 10px #aa44ff, 0 0 20px #6a1bb3;
+        }
+        .infinity {
+            background: linear-gradient(135deg, #fd9, #fda, #ffd966, #bfa0ff, #ff99ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            text-shadow: 0 0 20px gold, 0 0 40px #ff69b4;
+        }
+        .infinity-badge {
+            font-size: 0.9rem;
+            background: #1e1a2b;
+            border-radius: 60px;
+            padding: 0.2rem 1rem;
+            border: 1px solid #fd3;
+            color: #ffecb3;
+            margin-top: 0.3rem;
+        }
+
+        /* блок цен */
+        .price-packs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin: 3rem 0 2.5rem;
+        }
+
+        .pack {
+            background: linear-gradient(145deg, #191724, #100e17);
+            border-radius: 32px;
+            padding: 2.3rem 2rem;
+            flex: 1 1 250px;
+            border: 1px solid #4e3b65;
+            box-shadow: 0 15px 0 #0c0a12, 0 0 30px #6d3b9e;
+            text-align: center;
+        }
+
+        .pack h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fcd34d;
+            filter: drop-shadow(0 0 8px #ffb84d);
+            margin-bottom: 1rem;
+        }
+
+        .pack .price {
+            font-size: 3rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 0 20px #ff4d6d, 0 0 40px #b5179e;
+        }
+
+        .pack .desc {
+            color: #acb0d0;
+            font-size: 1.2rem;
+            border-top: 2px dashed #4a385c;
+            margin-top: 1rem;
+            padding-top: 1.2rem;
+        }
+
+        .pack.double {
+            background: linear-gradient(145deg, #232030, #140f1c);
+            border: 2px solid #e5b80b;
+            box-shadow: 0 15px 0 #4a2e1f, 0 0 45px #f09;
+        }
+        .pack.double .price {
+            color: #f9e75c;
+        }
+
+        /* гигантская кнопка */
+        .tg-button {
+            display: block;
+            width: fit-content;
+            margin: 3.5rem auto 2.5rem;
+            background: linear-gradient(145deg, #b845f2, #6f26cf);
+            border: none;
+            border-radius: 80px;
+            font-size: 2.4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            padding: 1.4rem 4rem;
+            color: #0d0b16;
+            text-decoration: none;
+            letter-spacing: 3px;
+            box-shadow: 0 20px 0 #3a1762, 0 0 70px #c154f0, 0 0 20px #ff44e6;
+            transition: 0.1s linear;
+            border: 2px solid #ffbe5e;
+            text-align: center;
+        }
+
+        .tg-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 23px 0 #3a1762, 0 0 100px #ff79ff, 0 0 30px #f7d44a;
+            background: linear-gradient(145deg, #c75cff, #8735dd);
+        }
+
+        .tg-button:active {
+            transform: translateY(12px);
+            box-shadow: 0 8px 0 #2f1152, 0 0 80px #ff00b3;
+        }
+
+        /* футер с защитой */
+        .protection {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem 3.5rem;
+            background: #0e0c15;
+            border-radius: 60px;
+            padding: 1.5rem 2rem;
+            margin-top: 3rem;
+            border: 1px solid #9336fd;
+            box-shadow: 0 0 30px #3a0e6b;
+            font-weight: 500;
+        }
+
+        .protection span {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.2rem;
+            color: #d6c7ff;
+        }
+
+        .protection span::before {
+            content: "⚡";
+            font-size: 1.8rem;
+            filter: drop-shadow(0 0 8px gold);
+        }
+
+        .watermark {
+            color: #6a4e8f;
+            text-align: center;
+            margin: 2rem 0 1rem;
+            font-size: 0.95rem;
+            border-top: 1px dashed #2e2152;
+            padding-top: 1.8rem;
+        }
+
+        /* микро-анимации, геймерские пиксели */
+        .glitch {
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { text-shadow: 2px 0 0 #ff00c1, -2px 0 0 #00fff9; }
+            5% { text-shadow: -3px 1px 0 #ff00c1, 3px -1px 0 #00fff9; }
+            10% { text-shadow: 2px -1px 0 #ff00c1, -1px 2px 0 #00fff9; }
+        }
+
+        /* мобильная адаптация */
+        @media (max-width: 700px) {
+            h1 { font-size: 2rem; }
+            .tg-button { font-size: 1.8rem; padding: 1.2rem 2rem; }
+            .rarity-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 450px) {
+            .rarity-grid { grid-template-columns: 1fr; }
+        }
+
+        /* декоративные неоновые линии */
+        .neon-top {
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #f0f, #ffd966, #a8f, transparent);
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="landing">
+        <!-- шапка -->
+        <div class="card" style="margin-bottom: 2rem;">
+            <h1>⚡ ЗАБЕРИ БРЕЙНРОТЫ<br>ОТ ЦУНАМИ ⚡</h1>
+            <div class="subhead">🧠 КОЛЛЕКЦИОННЫЕ КАРТОЧКИ ROBLOX — БИТВА ЗА МОЗГ</div>
+            <div style="color: #b9adff; font-size: 1.2rem; border-left: 4px solid red; padding-left: 1rem;">
+                Каждая карта — уникальный брейнрот-арт. Топ-карта <strong style="color:#ffd966;">ANUBUBU</strong> уже ждёт тебя!
+            </div>
+        </div>
+
+        <!-- блок редкостей (цветные карточки) -->
+        <h2>✦ РЕДКОСТИ И ДОХОД ✦</h2>
+        <div class="rarity-grid">
+            <!-- common -->
+            <div class="rarity-item">
+                <span class="rarity-name common">COMMON</span>
+                <span class="rarity-income common" style="border-color: #a0a0a0;">до 6/s</span>
+                <span style="color:#a0a0a0; font-size:0.9rem;">🪙 серая пешка</span>
+            </div>
+            <!-- rare -->
+            <div class="rarity-item">
+                <span class="rarity-name rare">RARE</span>
+                <span class="rarity-income rare" style="border-color: #3d7eff;">до 12k/s</span>
+                <span style="color:#6d9eff; font-size:0.9rem;">🌀 синий токен</span>
+            </div>
+            <!-- legendary -->
+            <div class="rarity-item">
+                <span class="rarity-name legendary">LEGENDARY</span>
+                <span class="rarity-income legendary" style="border-color: #ff9f2e;">до 60k/s</span>
+                <span style="color:#ffb347; font-size:0.9rem;">🔥 огненный</span>
+            </div>
+            <!-- cosmic -->
+            <div class="rarity-item">
+                <span class="rarity-name cosmic">COSMIC</span>
+                <span class="rarity-income cosmic" style="border-color: #b77aff;">до 150k/s</span>
+                <span style="color:#c27eff; font-size:0.9rem;">🌌 фиолетовая бездна</span>
+            </div>
+            <!-- infinity + anububu -->
+            <div class="rarity-item">
+                <span class="rarity-name infinity">INFINITY</span>
+                <span class="rarity-income" style="background: linear-gradient(145deg, #fed54e, #fa73ff); border-color: #ffd966; color: black; font-weight: 900;">375m/s</span>
+                <span class="infinity-badge">ANUBUBU ★ ТОП</span>
+                <span style="color:#ffe484; font-size:0.8rem;">✨ радужный повелитель</span>
+            </div>
+        </div>
+
+        <!-- блок цен (паки) -->
+        <h2>⚡ ЦЕНЫ (ГРИВНЫ) ⚡</h2>
+        <div class="price-packs">
+            <div class="pack">
+                <h3>📦 Обычный пак</h3>
+                <div class="price">10 ₴</div>
+                <div class="desc">1 случайная карта<br>(common – cosmic)</div>
+            </div>
+            <div class="pack double">
+                <h3>💥 DOUBLE PACK</h3>
+                <div class="price">15 ₴</div>
+                <div class="desc">2 карты + шанс на легендарку<br><span style="color: #ffd966;">ЭКОНОМИЯ 5 грн!</span></div>
+            </div>
+        </div>
+
+        <!-- кнопка тг (большая) -->
+        <a href="https://t.me/Kneo_World" class="tg-button" target="_blank" rel="noopener noreferrer">
+            🚀 ЗАКАЗАТЬ В TG 🚀
+        </a>
+
+        <!-- фишки защиты / водяной знак -->
+        <div class="protection">
+            <span>🔐 ЗАЩИТА ОТ ПЕРЕПРОДАЖ (блокчейн-метка)</span>
+            <span>💧 ВОДЯНОЙ ЗНАК АВТОРА (невидимый UV)</span>
+        </div>
+
+        <!-- дополнительный текст про уникальность -->
+        <div style="background: #151020; border-radius: 40px; padding: 1.6rem; margin: 2.5rem 0 1.5rem; border: 1px solid #5f3991; text-align: center; box-shadow: 0 0 20px #483d72;">
+            <p style="font-size: 1.4rem; color: #ffe484; text-shadow: 0 0 5px violet;">✨ Каждая карта — эксклюзивный дизайн от Tsunami Brainrot ✨</p>
+            <p style="color: #cdb5ff;">Anububu, мозговые монстры, глитч-эффекты — только оригиналы!</p>
+        </div>
+
+        <!-- водяной знак в футере (упоминание автора) -->
+        <div class="watermark">
+            © BRAINROT TSUNAMI — все карты имеют цифровой водяной знак и защиту от копирования.<br>
+            По вопросам опта: @Kneo_World
+        </div>
+
+        <!-- маленькая неоновая линия -->
+        <div class="neon-top"></div>
+    </div>
+</body>
+</html>
